@@ -16,7 +16,9 @@ jobs:
       with:
         perl-version: 5.32
         install-modules-with: cpanm
-        install-modules: Perl::Critic Task::PerlCriticAllPolicies 
+        # Perl::Critic zuerst in aktueller Version, dann Grape: Die Abhängigkeiten der Task
+        # verlangen sonst eine neuere Perl::Critic-Version, als cpanm vorab installiert hat.
+        install-modules: Perl::Critic Perl::Critic::Grape Task::PerlCriticAllPolicies
         install-modules-args: --notest
     - uses: reviewdog/action-setup@v1
       with:
