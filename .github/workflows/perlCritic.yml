@@ -11,12 +11,14 @@ jobs:
     if: github.event_name == 'pull_request'
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v6
-    - uses: shogo82148/actions-setup-perl@v1.41.1
+      uses: actions/checkout@v7
+    - uses: shogo82148/actions-setup-perl@v1.44.6
       with:
         perl-version: 5.32
         install-modules-with: cpanm
-        install-modules: Perl::Critic Task::PerlCriticAllPolicies 
+        # Perl::Critic zuerst in aktueller Version, dann Grape: Die Abhängigkeiten der Task
+        # verlangen sonst eine neuere Perl::Critic-Version, als cpanm vorab installiert hat.
+        install-modules: Perl::Critic Perl::Critic::Grape Task::PerlCriticAllPolicies
         install-modules-args: --notest
     - uses: reviewdog/action-setup@v1
       with:
